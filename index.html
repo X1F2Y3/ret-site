@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RET · 现实体验底色 | Reality-Experience Tone</title>
+  <meta name="description" content="同一个世界，不止一种体验方式。RET（Reality-Experience Tone，现实体验底色）官方概念与交互体验站点。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-tone="grey">
+  <!-- Ambient WebGL/Canvas Particle & Atmospheric Field -->
+  <canvas id="ret-field" aria-hidden="true"></canvas>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Custom Cursor Glow -->
+  <div class="cursor-aura" id="cursor-aura" aria-hidden="true"></div>
+
+  <!-- Floating Navigation -->
+  <header class="top-nav">
+    <a href="#hero" class="brand">
+      <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="15" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.55" />
+        <path d="M6 19C10 12 15 24 20 16C24 10 27 18 30 15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+        <circle cx="20" cy="16" r="2.2" fill="currentColor" />
+      </svg>
+      <span class="brand-text">RET <small>Reality-Experience Tone</small></span>
+    </a>
+
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#contrast">同一条街</a>
+      <a href="#dimensions">六维模型</a>
+      <a href="#mechanism">三步调频</a>
+      <a href="#charter">宪章与确权</a>
+    </nav>
+
+    <div class="nav-tone-pill" title="当前现实体验底色状态">
+      <span class="pulse-dot"></span>
+      <span id="nav-tone-label">灰度默认态 · 18%</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow reveal">
+          <span>CONCEPT ARCHITECTURE · CC BY-ND 4.0</span>
+        </div>
+
+        <h1 class="hero-title reveal">
+          <span class="serif-display">不是世界本身变了</span>
+          <span class="hero-subline">而是世界在你的意识中，持续以某种<em>整体质感</em>呈现。</span>
+        </h1>
+
+        <p class="hero-desc reveal">
+          绝大多数人在绝大多数清醒时刻，都运行在低功耗的<strong>「灰色默认态」</strong>里——并非痛苦，而是感知钝化、行动力靠意志力硬扛。
+          <br />RET（Reality-Experience Tone）探索如何以安全、可逆的方式重新打开你与现实之间的交互接口，让人带着天然的生机去<strong>行为现实</strong>。
+        </p>
+
+        <!-- Interactive RET Tone Modulator -->
+        <div class="tone-console reveal" id="tone-console">
+          <div class="console-header">
+            <span class="console-title">现实体验底色调制器 · INTERACTIVE TONE SHIFTER</span>
+            <span class="console-value" id="tone-percent">18%</span>
+          </div>
+
+          <div class="slider-wrap">
+            <input type="range" id="tone-slider" min="0" max="100" value="18" aria-label="调节现实体验底色鲜活度" />
+            <div class="slider-track-labels">
+              <span>0% 灰度惯性 · 耗能应付</span>
+              <span>50% 感知松动 · 细节浮现</span>
+              <span>100% 高活力涌流 · 行为现实</span>
+            </div>
+          </div>
+
+          <div class="preset-modes" role="group" aria-label="体验底色原型预设">
+            <button class="mode-btn active" data-value="18" data-mode="grey">
+              <span class="mode-name">灰度惯性</span>
+              <span class="mode-sub">Default Grey</span>
+            </button>
+            <button class="mode-btn" data-value="58" data-mode="lucid">
+              <span class="mode-name">晨光探索</span>
+              <span class="mode-sub">Lucid Openness</span>
+            </button>
+            <button class="mode-btn" data-value="82" data-mode="mythic">
+              <span class="mode-name">神秘纵深</span>
+              <span class="mode-sub">Mythic Depth</span>
+            </button>
+            <button class="mode-btn" data-value="100" data-mode="kinetic">
+              <span class="mode-name">行动涌流</span>
+              <span class="mode-sub">Kinetic Flow</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="scroll-cue">
+          <span>向下滑动，体验底色切换</span>
+          <div class="scroll-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTRAST EXPERIMENT: THE SAME STREET -->
+    <section id="contrast" class="section contrast-section">
+      <div class="section-head reveal">
+        <span class="tag">01 / PHENOMENOLOGY EXPERIMENT</span>
+        <h2>同一条街道，两种现实质感</h2>
+        <p>物理世界完全相同，但不同的 RET 底色会解析出截然不同的“行动可能性（Affordance）”。左右拖动中间的感知分割线，直接对比。</p>
+      </div>
+
+      <div class="street-comparator reveal" id="street-comparator">
+        <!-- Left Layer: Grey Default -->
+        <div class="street-pane pane-grey">
+          <div class="pane-badge">DEFAULT GREY · 低功耗应付态</div>
+          <h3>同一条通勤街道</h3>
+          <ul class="perception-list">
+            <li><span>感官过滤</span> 噪音、拥挤、灰扑扑的建筑立面被自动折叠成背景</li>
+            <li><span>时间质感</span> 从 A 点到 B 点的纯消耗区间，只想快点熬过去</li>
+            <li><span>意义结构</span> 所有事物仅剩功能标签：红绿灯、便利店、工位</li>
+            <li><span>行动成本</span> 启动任何额外探索都需要强迫自己、消耗意志力</li>
+          </ul>
+          <div class="pane-metrics">
+            <div><small>感知分辨率</small><strong>22%</strong></div>
+            <div><small>行动启动阻力</small><strong>极高</strong></div>
+          </div>
+        </div>
+
+        <!-- Right Layer: Awakened RET (clipped by slider) -->
+        <div class="street-pane pane-bright" id="pane-bright">
+          <div class="pane-badge bright">AWAKENED RET · 高活力开放态</div>
+          <h3>同一条通勤街道</h3>
+          <ul class="perception-list">
+            <li><span>感官打开</span> 树影角度、风的节奏、空气湿度与转角光斑清晰可感</li>
+            <li><span>时间质感</span> 当下本身具有呼吸感与纵深，不再只是待办清单的过道</li>
+            <li><span>意义结构</span> 陌生招牌、旧巷口、偶遇的细节自发串联出故事与线索</li>
+            <li><span>行动成本</span> 现实自带吸引力，“想去碰一碰、试一试”成为自然涌流</li>
+          </ul>
+          <div class="pane-metrics">
+            <div><small>感知分辨率</small><strong>94%</strong></div>
+            <div><small>行动启动阻力</small><strong>极低</strong></div>
+          </div>
+        </div>
+
+        <div class="compare-divider" id="compare-divider" role="slider" tabindex="0" aria-label="拖动对比两种现实底色" aria-valuemin="5" aria-valuemax="95" aria-valuenow="52">
+          <div class="divider-handle">⇄</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIX DIMENSIONS INTERACTIVE RADAR -->
+    <section id="dimensions" class="section dimensions-section">
+      <div class="section-head reveal">
+        <span class="tag">02 / STRUCTURAL MODEL</span>
+        <h2>RET 六维动态结构</h2>
+        <p>RET 不是“快不快乐”的单一情绪，也不是固定人格标签，而是六个相互交织的连续维度。点击或拖动任意维度，观察整体底色如何重组。</p>
+      </div>
+
+      <div class="radar-grid reveal">
+        <div class="radar-canvas-box">
+          <canvas id="radar-canvas" width="440" height="440"></canvas>
+          <div class="radar-caption" id="radar-caption">整体态势：感知已松动，建议接入低门槛微行动闭环</div>
+        </div>
+
+        <div class="dimension-controls" id="dimension-controls">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- THREE-STEP REGULATION MECHANISM -->
+    <section id="mechanism" class="section mechanism-section">
+      <div class="section-head reveal">
+        <span class="tag">03 / FROM PERCEPTION TO ACTION</span>
+        <h2>为什么它不是“静坐冥想”，而是“行为现实”？</h2>
+        <p>停留在静态欣赏的“哇，世界好美”只是审美旁观；RET 的核心在于把被点亮的感知生机，立刻导流为低摩擦的现实行动。</p>
+      </div>
+
+      <div class="cards-3 reveal">
+        <article class="tilt-card">
+          <span class="card-num">STEP 01</span>
+          <h3>清灰 · 降噪与去钝化</h3>
+          <p>切断不断拉高多巴胺阈值的“人工高刺激源”（碎片信息流、被动消费刺激），让被麻木的感官基准线自然回落。</p>
+          <div class="card-foot">降低阈值 · 恢复分辨率</div>
+        </article>
+
+        <article class="tilt-card">
+          <span class="card-num">STEP 02</span>
+          <h3>点亮 · 低阈值重构</h3>
+          <p>不靠猛药或强兴奋，而是通过环境节律、光影声景微调与非功利性注意力锚点，重新打开现实世界的线索密度。</p>
+          <div class="card-foot">打开接口 · 感知可能性</div>
+        </article>
+
+        <article class="tilt-card">
+          <span class="card-num">STEP 03</span>
+          <h3>导流 · 微行动闭环</h3>
+          <p>在生机感刚冒头的窗口期内，立刻将其导流到一个极低门槛、可自主完成的现实微行动上，用真实反馈反哺底色。</p>
+          <div class="card-foot">抗耐受性 · 正向飞轮</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHARTER & PROVENANCE -->
+    <section id="charter" class="section charter-section">
+      <div class="section-head reveal">
+        <span class="tag">04 / INTEGRITY & PROVENANCE</span>
+        <h2>反曲解宪章与官方确权溯源</h2>
+        <p>RET 开放分享以推动认知共识，但严禁任何商业机构或个人将其曲解为毒鸡汤、玄学灵修或职场规训话术。</p>
+      </div>
+
+      <div class="charter-box reveal">
+        <div class="charter-rules">
+          <h3>不可剥离的五条核心红线</h3>
+          <ol>
+            <li><strong>非快乐主义</strong>：RET 不等于盲目乐观或持续制造兴奋，允许复杂、神秘与安静。</li>
+            <li><strong>现实检验优先</strong>：旨在更有力量地改造真实生活，严禁用于逃避现实或制造幻觉。</li>
+            <li><strong>反工具化 / 反 PUA</strong>：严禁企业用来掩盖不合理制度或将结构性问题归咎于“个人底色太灰”。</li>
+            <li><strong>非临床替代</strong>：不替代专业精神医学评估、心理咨询与临床治疗。</li>
+            <li><strong>弹性与可撤回</strong>：任何调节方式必须低风险、可逆，并充分尊重个体的暂停与退出权。</li>
+          </ol>
+        </div>
+
+        <div class="provenance-panel">
+          <h3>官方基准源与存证矩阵</h3>
+          <div class="prov-item">
+            <span>许可协议</span>
+            <strong>CC BY-ND 4.0（署名—禁止演绎）</strong>
+          </div>
+          <div class="prov-item">
+            <span>中国版权登记流水号</span>
+            <strong>2026Z11L0370682</strong>
+          </div>
+          <div class="prov-item">
+            <span>开源规范主仓库</span>
+            <a href="https://github.com/X1F2Y3/RET" target="_blank" rel="noopener">github.com/X1F2Y3/RET ↗</a>
+          </div>
+          <div class="prov-item">
+            <span>全球区块链时间证明</span>
+            <strong>OpenTimestamps (.ots) · 4 Calendars</strong>
+          </div>
+          <div class="prov-item">
+            <span>著作权人与概念发起</span>
+            <strong>范晓勇 · 2026-12</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Reality-Experience Tone (RET) · 同一个世界，不止一种体验方式。</p>
+    <p class="footer-sub">© 2026 范晓勇 · Licensed under CC BY-ND 4.0 · 禁止未经授权的删改与衍生演绎</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
